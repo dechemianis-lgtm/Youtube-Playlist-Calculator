@@ -1,0 +1,239 @@
+const calculateBtn = document.getElementById("calculateBtn");
+const addPlaylistBtn = document.getElementById("addPlaylistBtn");
+
+console.log("JavaScript fonctionne");
+
+// AJOUTER UNE PLAYLIST
+addPlaylistBtn.addEventListener("click", function () {
+    const container = document.createElement("div");
+    container.className = "playlist-row";
+
+    const newInput = document.createElement("input");
+    newInput.type = "text";
+    newInput.placeholder = "Paste another YouTube playlist link";
+    newInput.className = "extraPlaylist";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.textContent = "🗑️";
+    deleteBtn.addEventListener("click", function () {
+        container.remove();
+    });
+
+    container.appendChild(newInput);
+    container.appendChild(deleteBtn);
+
+    addPlaylistBtn.before(container);
+});
+
+// CALCULER LES PLAYLISTS
+calculateBtn.addEventListener("click", async function () {
+alert("Calculate button works!");
+    const playlistInputs = document.querySelectorAll(
+    "#playlistUrl, .extraPlaylist"
+);
+
+    const playlistIds = [];
+
+for (const input of playlistInputs) {
+    const playlistUrl = input.value.trim();
+
+    if (!playlistUrl) continue;
+
+    try {
+        const playlistId = new URL(playlistUrl).searchParams.get("list");
+
+        if (!playlistId) {
+            throw new Error("Invalid playlist link.");
+        }
+
+        playlistIds.push(playlistId);
+
+    } catch (error) {
+        alert("Invalid YouTube playlist link.");
+        return;
+    }
+}
+
+if (playlistIds.length === 0) {
+    alert("Enter at least one playlist.");
+    return;
+}
+
+console.log("Total playlists:", playlistIds.length);
+      alert(JSON.stringify(playlistIds));  
+
+    const apiKey = prompt("Enter your YouTube API Key:");
+
+    if (!apiKey) {
+        alert("API Key is required.");
+        return;
+    }
+
+    calculateBtn.disabled = true;
+    calculateBtn.textContent = "Calculating...";
+
+    try {
+
+        let videoIds = [];
+
+        // PARCOURIR CHAQUE PLAYLIST
+        for (const playlistId of playlistIds) {
+console.log("Lecture de la playlist :", playlistId)
+            let nextPageToken = "";
+
+            do {
+
+                let url =
+                    `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey}`;
+
+                if (nextPageToken) {
+                    url += `&pageToken=${nextPageToken}`;
+                }
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error.message);
+                }
+
+                videoIds.push(
+                    ...data.items.map(item =>
+                        item.contentDetails.videoId
+                    )
+                );
+
+                nextPageToken = data.nextPageToken || "";
+
+            } while (nextPageToken);
+
+        }
+console.log("TOTAL VIDÉOS RÉCUPÉRÉES :", videoIds.length);
+        // SUPPRIMER LES DOUBLONS
+        
+
+        if (videoIds.length === 0) {
+            throw new Error("No videos found.");
+        }
+
+        // RÉCUPÉRER LES DURÉES
+        console.log("VIDÉOS À CALCULER :", videoIds.length);
+let totalSeconds = 0;
+
+        for (let i = 0; i < videoIds.length; i += 50) {
+
+            const ids = videoIds.slice(i, i + 50).join(",");
+
+            const videosUrl =
+                `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${apiKey}`;
+
+            const response = await fetch(videosUrl);
+            const data = await response.json();
+
+            if (data.error) {
+                throw new Error(data.error.message);
+            }
+
+            data.items.forEach(video => {
+                totalSeconds += parseDuration(
+                    video.contentDetails.duration
+                );
+            });
+        }
+
+        // DURÉE TOTALE
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        document.getElementById("videoCount").textContent =
+            videoIds.length;
+
+        document.getElementById("totalDuration").textContent =
+            `${hours}h ${minutes}m ${seconds}s`;
+
+        // VITESSES DE LECTURE
+        function formatSpeed(speed) {
+
+            const newTotal = Math.floor(totalSeconds / speed);
+
+            const h = Math.floor(newTotal / 3600);
+            const m = Math.floor((newTotal % 3600) / 60);
+            const s = newTotal % 60;
+
+            return `${h}h ${m}m ${s}s`;
+        }
+
+        document.getElementById("speed125").textContent =
+            formatSpeed(1.25);
+
+        document.getElementById("speed150").textContent =
+            formatSpeed(1.5);
+
+        document.getElementById("speed175").textContent =
+            formatSpeed(1.75);
+
+        document.getElementById("speed200").textContent =
+            formatSpeed(2);
+
+        // OBJECTIFS DE MONÉTISATION
+        const totalHours = totalSeconds / 3600;
+
+        const remaining3000 = Math.max(0, 3000 - totalHours);
+        const remaining4000 = Math.max(0, 4000 - totalHours);
+
+        document.getElementById("remaining3000").textContent =
+            remaining3000.toFixed(1);
+
+        document.getElementById("progress3000").textContent =
+            Math.min(100, (totalHours / 3000) * 100).toFixed(1);
+
+        document.getElementById("remaining4000").textContent =
+            remaining4000.toFixed(1);
+
+        document.getElementById("progress4000").textContent =
+            Math.min(100, (totalHours / 4000) * 100).toFixed(1);
+
+        // JOURS DE VISIONNAGE
+        document.getElementById("days2").textContent =
+            Math.ceil(totalSeconds / (2 * 3600));
+
+        document.getElementById("days4").textContent =
+            Math.ceil(totalSeconds / (4 * 3600));
+
+        document.getElementById("days6").textContent =
+            Math.ceil(totalSeconds / (6 * 3600));
+
+        document.getElementById("days8").textContent =
+            Math.ceil(totalSeconds / (8 * 3600));
+
+        document.getElementById("result").style.display = "block";
+
+    } catch (error) {
+
+        alert("Error: " + error.message);
+
+    } finally {
+
+        calculateBtn.disabled = false;
+        calculateBtn.textContent = "Calculate Duration";
+
+    }
+});
+
+// CONVERTIR LA DURÉE YOUTUBE EN SECONDES
+function parseDuration(duration) {
+
+    const match = duration.match(
+        /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/
+    );
+
+    if (!match) return 0;
+
+    return (
+        Number(match[1] || 0) * 3600 +
+        Number(match[2] || 0) * 60 +
+        Number(match[3] || 0)
+    );
+}
