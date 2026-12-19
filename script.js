@@ -63,7 +63,7 @@ if (playlistIds.length === 0) {
 console.log("Total playlists:", playlistIds.length);
       alert(JSON.stringify(playlistIds));  
 
-    const apiKey = prompt("Enter your YouTube API Key:");
+    const apiKey = "TA_CLE_API";
 
     if (!apiKey) {
         alert("API Key is required.");
