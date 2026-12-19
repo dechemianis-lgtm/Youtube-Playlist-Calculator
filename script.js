@@ -63,7 +63,7 @@ if (playlistIds.length === 0) {
 console.log("Total playlists:", playlistIds.length);
       alert(JSON.stringify(playlistIds));  
 
-    const apiKey = "TA_CLE_API";
+    const apiKey = AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE
 
     if (!apiKey) {
         alert("API Key is required.");
