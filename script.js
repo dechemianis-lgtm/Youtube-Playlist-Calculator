@@ -60,8 +60,7 @@ if (playlistIds.length === 0) {
     return;
 }
 
-console.log("Total playlists:", playlistIds.length);
-      alert(JSON.stringify(playlistIds));  
+  
 
     const apiKey = AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE
 
