@@ -1,9 +1,21 @@
-
-Vous avez envoyé
 const calculateBtn = document.getElementById("calculateBtn");
 const addPlaylistBtn = document.getElementById("addPlaylistBtn");
 
+// CONSERVER TA CLÉ API ACTUELLE
+const apiKey = "REMPLACER_PAR_TA_CLE_API_ACTUELLE";
+
 console.log("JavaScript fonctionne");
+
+// CRÉER LE BOUTON RESET S'IL N'EXISTE PAS
+let resetBtn = document.getElementById("resetBtn");
+
+if (!resetBtn) {
+    resetBtn = document.createElement("button");
+    resetBtn.id = "resetBtn";
+    resetBtn.type = "button";
+    resetBtn.textContent = "Reset";
+    calculateBtn.after(resetBtn);
+}
 
 // AJOUTER UNE PLAYLIST
 addPlaylistBtn.addEventListener("click", function () {
@@ -18,6 +30,7 @@ addPlaylistBtn.addEventListener("click", function () {
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
     deleteBtn.textContent = "🗑️";
+
     deleteBtn.addEventListener("click", function () {
         container.remove();
     });
@@ -32,41 +45,37 @@ addPlaylistBtn.addEventListener("click", function () {
 calculateBtn.addEventListener("click", async function () {
 
     const playlistInputs = document.querySelectorAll(
-    "#playlistUrl, .extraPlaylist"
-);
+        "#playlistUrl, .extraPlaylist"
+    );
 
     const playlistIds = [];
 
-for (const input of playlistInputs) {
-    const playlistUrl = input.value.trim();
+    for (const input of playlistInputs) {
+        const playlistUrl = input.value.trim();
 
-    if (!playlistUrl) continue;
+        if (!playlistUrl) continue;
 
-    try {
-        const playlistId = new URL(playlistUrl).searchParams.get("list");
+        try {
+            const playlistId = new URL(playlistUrl).searchParams.get("list");
 
-        if (!playlistId) {
-            throw new Error("Invalid playlist link.");
+            if (!playlistId) {
+                throw new Error("Invalid playlist link.");
+            }
+
+            playlistIds.push(playlistId);
+
+        } catch (error) {
+            alert("Invalid YouTube playlist link.");
+            return;
         }
+    }
 
-        playlistIds.push(playlistId);
-
-    } catch (error) {
-        alert("Invalid YouTube playlist link.");
+    if (playlistIds.length === 0) {
+        alert("Enter at least one playlist.");
         return;
     }
-}
 
-if (playlistIds.length === 0) {
-    alert("Enter at least one playlist.");
-    return;
-}
-
-  
-
-    const apiKey = "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE"
-
-    if (!apiKey) {
+    if (!apiKey || apiKey === "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE") {
         alert("API Key is required.");
         return;
     }
@@ -75,16 +84,14 @@ if (playlistIds.length === 0) {
     calculateBtn.textContent = "Calculating...";
 
     try {
-
         let videoIds = [];
 
         // PARCOURIR CHAQUE PLAYLIST
         for (const playlistId of playlistIds) {
-console.log("Lecture de la playlist :", playlistId)
+
             let nextPageToken = "";
 
             do {
-
                 let url =
                     https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey};
 
@@ -108,19 +115,17 @@ console.log("Lecture de la playlist :", playlistId)
                 nextPageToken = data.nextPageToken || "";
 
             } while (nextPageToken);
-
         }
-console.log("TOTAL VIDÉOS RÉCUPÉRÉES :", videoIds.length);
+
         // SUPPRIMER LES DOUBLONS
-        
+        videoIds = [...new Set(videoIds)];
 
         if (videoIds.length === 0) {
             throw new Error("No videos found.");
         }
 
         // RÉCUPÉRER LES DURÉES
-        console.log("VIDÉOS À CALCULER :", videoIds.length);
-let totalSeconds = 0;
+        let totalSeconds = 0;
 
         for (let i = 0; i < videoIds.length; i += 50) {
 
@@ -156,7 +161,6 @@ let totalSeconds = 0;
 
         // VITESSES DE LECTURE
         function formatSpeed(speed) {
-
             const newTotal = Math.floor(totalSeconds / speed);
 
             const h = Math.floor(newTotal / 3600);
@@ -216,10 +220,8 @@ let totalSeconds = 0;
         alert("Error: " + error.message);
 
     } finally {
-
         calculateBtn.disabled = false;
         calculateBtn.textContent = "Calculate Duration";
-
     }
 });
 
@@ -238,3 +240,32 @@ function parseDuration(duration) {
         Number(match[3] || 0)
     );
 }
+
+// RESET CALCULATOR
+resetBtn.addEventListener("click", function () {
+
+    document.getElementById("playlistUrl").value = "";
+
+    document.querySelectorAll(".extraPlaylist").forEach(input => {
+        input.parentElement.remove();
+    });
+
+    document.getElementById("videoCount").textContent = "0";
+    document.getElementById("totalDuration").textContent = "00:00:00";
+
+    document.getElementById("remaining3000").textContent = "3000";
+    document.getElementById("progress3000").textContent = "0";
+
+    document.getElementById("remaining4000").textContent = "4000";
+    document.getElementById("progress4000").textContent = "0";
+
+    ["days2", "days4", "days6", "days8"].forEach(id => {
+        document.getElementById(id).textContent = "0";
+    });
+
+    ["speed125", "speed150", "speed175", "speed200"].forEach(id => {
+        document.getElementById(id).textContent = "00:00:00";
+    });
+
+    document.getElementById("result").style.display = "none";
+});
