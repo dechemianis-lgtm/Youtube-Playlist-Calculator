@@ -1,8 +1,8 @@
 const calculateBtn = document.getElementById("calculateBtn");
 const addPlaylistBtn = document.getElementById("addPlaylistBtn");
 
-// CONSERVER TA CLÉ API ACTUELLE
-const apiKey = "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE";
+// TA CLÉ API
+const apiKey = "REMPLACE_PAR_TA_CLE_API_ACTUELLE";
 
 console.log("JavaScript fonctionne");
 
@@ -19,6 +19,7 @@ if (!resetBtn) {
 
 // AJOUTER UNE PLAYLIST
 addPlaylistBtn.addEventListener("click", function () {
+
     const container = document.createElement("div");
     container.className = "playlist-row";
 
@@ -51,12 +52,14 @@ calculateBtn.addEventListener("click", async function () {
     const playlistIds = [];
 
     for (const input of playlistInputs) {
+
         const playlistUrl = input.value.trim();
 
         if (!playlistUrl) continue;
 
         try {
-            const playlistId = new URL(playlistUrl).searchParams.get("list");
+            const playlistId = new URL(playlistUrl)
+                .searchParams.get("list");
 
             if (!playlistId) {
                 throw new Error("Invalid playlist link.");
@@ -74,9 +77,12 @@ calculateBtn.addEventListener("click", async function () {
         alert("Enter at least one playlist.");
         return;
     }
+
+    calculateBtn.disabled = true;
     calculateBtn.textContent = "Calculating...";
 
     try {
+
         let videoIds = [];
 
         // PARCOURIR CHAQUE PLAYLIST
@@ -85,11 +91,12 @@ calculateBtn.addEventListener("click", async function () {
             let nextPageToken = "";
 
             do {
+
                 let url =
-    `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey}`;
+                    https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey};
 
                 if (nextPageToken) {
-                 url += `&pageToken=${nextPageToken}`;   
+                    url += &pageToken=${nextPageToken};
                 }
 
                 const response = await fetch(url);
@@ -125,7 +132,7 @@ calculateBtn.addEventListener("click", async function () {
             const ids = videoIds.slice(i, i + 50).join(",");
 
             const videosUrl =
-                `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${apiKey}`;
+                https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${apiKey};
 
             const response = await fetch(videosUrl);
             const data = await response.json();
@@ -135,9 +142,11 @@ calculateBtn.addEventListener("click", async function () {
             }
 
             data.items.forEach(video => {
+
                 totalSeconds += parseDuration(
                     video.contentDetails.duration
                 );
+
             });
         }
 
@@ -150,17 +159,18 @@ calculateBtn.addEventListener("click", async function () {
             videoIds.length;
 
         document.getElementById("totalDuration").textContent =
-            `${hours}h ${minutes}m ${seconds}s`;
+            ${hours}h ${minutes}m ${seconds}s;
 
         // VITESSES DE LECTURE
         function formatSpeed(speed) {
+
             const newTotal = Math.floor(totalSeconds / speed);
 
             const h = Math.floor(newTotal / 3600);
             const m = Math.floor((newTotal % 3600) / 60);
             const s = newTotal % 60;
 
-            return `${h}h ${m}m ${s}s`;
+            return ${h}h ${m}m ${s}s;
         }
 
         document.getElementById("speed125").textContent =
@@ -206,6 +216,7 @@ calculateBtn.addEventListener("click", async function () {
         document.getElementById("days8").textContent =
             Math.ceil(totalSeconds / (8 * 3600));
 
+        // AFFICHER LES RÉSULTATS
         document.getElementById("result").style.display = "block";
 
     } catch (error) {
@@ -213,8 +224,10 @@ calculateBtn.addEventListener("click", async function () {
         alert("Error: " + error.message);
 
     } finally {
+
         calculateBtn.disabled = false;
         calculateBtn.textContent = "Calculate Duration";
+
     }
 });
 
@@ -261,4 +274,5 @@ resetBtn.addEventListener("click", function () {
     });
 
     document.getElementById("result").style.display = "none";
+
 });
