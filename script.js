@@ -239,3 +239,6 @@ function parseDuration(duration) {
 }
 // RESET CALCULATOR
 document.getElementById("resetBtn").addEventListener("click", function () {
+document.getElementById("resetBtn").onclick = function() {
+    window.location.reload();
+};
