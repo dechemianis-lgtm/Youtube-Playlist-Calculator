@@ -56,7 +56,8 @@ if (playlistIds.length === 0) {
     return;
 }
 // Conserve ici ta configuration API existante.
-const apiKey = "YOUR_EXISTING_API_KEY";
+const apiKey = "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE";
+
 calculateBtn.disabled = true;
 calculateBtn.textContent = "Calculating...";
 try {
