@@ -74,11 +74,11 @@ calculateBtn.addEventListener("click", async function () {
         alert("Enter at least one playlist.");
         return;
     }
-
-    if (!apiKey || apiKey === "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE") {
-        alert("API Key is required.");
-        return;
-    }
+if (!apiKey) {
+    alert("API Key is required.");
+    return;
+}
+    
 
     calculateBtn.disabled = true;
     calculateBtn.textContent = "Calculating...";
