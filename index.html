@@ -52,3 +52,29 @@
 <script src="script.js"></script>
 </body>
 </html>
+// RESET CALCULATOR
+document.getElementById("resetBtn").addEventListener("click", function () {
+
+    document.getElementById("playlistUrl").value = "";
+
+    document.querySelectorAll(".extraPlaylist").forEach(input => {
+        input.parentElement.remove();
+    });
+
+    document.getElementById("videoCount").textContent = "0";
+    document.getElementById("totalDuration").textContent = "00:00:00";
+
+    document.getElementById("remaining3000").textContent = "3000";
+    document.getElementById("progress3000").textContent = "0";
+
+    document.getElementById("remaining4000").textContent = "4000";
+    document.getElementById("progress4000").textContent = "0";
+
+    ["days2", "days4", "days6", "days8"].forEach(id => {
+        document.getElementById(id).textContent = "0";
+    });
+
+    ["speed125", "speed150", "speed175", "speed200"].forEach(id => {
+        document.getElementById(id).textContent = "00:00:00";
+    });
+});
