@@ -2,7 +2,7 @@ const calculateBtn = document.getElementById("calculateBtn");
 const addPlaylistBtn = document.getElementById("addPlaylistBtn");
 
 // CONSERVER TA CLÉ API ACTUELLE
-const apiKey = "REMPLACER_PAR_TA_CLE_API_ACTUELLE";
+const apiKey = "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE";
 
 console.log("JavaScript fonctionne");
 
@@ -93,10 +93,10 @@ calculateBtn.addEventListener("click", async function () {
 
             do {
                 let url =
-                    https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey};
+    `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey}`;
 
                 if (nextPageToken) {
-                    url += &pageToken=${nextPageToken};
+                 url += `&pageToken=${nextPageToken}`;   
                 }
 
                 const response = await fetch(url);
@@ -132,7 +132,7 @@ calculateBtn.addEventListener("click", async function () {
             const ids = videoIds.slice(i, i + 50).join(",");
 
             const videosUrl =
-                https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${apiKey};
+                `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${apiKey}`;
 
             const response = await fetch(videosUrl);
             const data = await response.json();
@@ -157,7 +157,7 @@ calculateBtn.addEventListener("click", async function () {
             videoIds.length;
 
         document.getElementById("totalDuration").textContent =
-            ${hours}h ${minutes}m ${seconds}s;
+            `${hours}h ${minutes}m ${seconds}s`;
 
         // VITESSES DE LECTURE
         function formatSpeed(speed) {
