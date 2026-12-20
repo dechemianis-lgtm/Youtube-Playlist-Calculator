@@ -274,7 +274,3 @@ resetBtn.addEventListener("click", function () {
     ["speed125", "speed150", "speed175", "speed200"].forEach(id => {
         document.getElementById(id).textContent = "00:00:00";
     });
-
-    document.getElementById("result").style.display = "none";
-
-});
