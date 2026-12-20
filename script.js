@@ -45,7 +45,8 @@ addPlaylistBtn.addEventListener("click", function () {
 calculateBtn.addEventListener("click", async function () {
 
     const playlistInputs = document.querySelectorAll(
-        "#playlistUrl, .extraPlaylist"
+    'input[id="playlistUrl"], input.extraPlaylist'
+);
     );
 
     const playlistIds = [];
