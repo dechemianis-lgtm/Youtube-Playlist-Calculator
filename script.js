@@ -74,10 +74,7 @@ calculateBtn.addEventListener("click", async function () {
         alert("Enter at least one playlist.");
         return;
     }
-if (!apiKey) {
-    alert("API Key is required.");
-    return;
-}
+
     
 
     calculateBtn.disabled = true;
