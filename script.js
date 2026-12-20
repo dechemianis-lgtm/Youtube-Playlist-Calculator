@@ -167,7 +167,7 @@ calculateBtn.addEventListener("click", async function () {
             const m = Math.floor((newTotal % 3600) / 60);
             const s = newTotal % 60;
 
-            return ${h}h ${m}m ${s}s;
+            return `${h}h ${m}m ${s}s`;
         }
 
         document.getElementById("speed125").textContent =
