@@ -62,7 +62,7 @@ if (playlistIds.length === 0) {
 
   
 
-    const apiKey = “AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE“
+    const apiKey = "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE"
 
     if (!apiKey) {
         alert("API Key is required.");
