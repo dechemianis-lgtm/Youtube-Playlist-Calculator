@@ -44,23 +44,31 @@ addPlaylistBtn.addEventListener("click", function () {
 // CALCULER LES PLAYLISTS
 calculateBtn.addEventListener("click", async function () {
 
-    const playlistInputs = document.querySelectorAll(
-    "#playlistUrl, .extraPlaylist"
+   const playlistInputs = document.querySelectorAll(
+    'input[id="playlistUrl"], input.extraPlaylist'
 );
 
 const playlistIds = [];
 
-playlistInputs.forEach(input => {
+for (const input of playlistInputs) {
     const playlistUrl = input.value.trim();
 
-    if (!playlistUrl) return;
+    if (!playlistUrl) continue;
 
-    const match = playlistUrl.match(/[?&]list=([^&]+)/);
+    try {
+        const playlistId = new URL(playlistUrl).searchParams.get("list");
 
-    if (!match) {
+        if (!playlistId) {
+            throw new Error("Invalid playlist link.");
+        }
+
+        playlistIds.push(playlistId);
+
+    } catch (error) {
         alert("Invalid YouTube playlist link.");
         return;
     }
+}
 
     playlistIds.push(match[1]);
 });
