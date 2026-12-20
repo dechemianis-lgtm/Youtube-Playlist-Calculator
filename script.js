@@ -16,55 +16,51 @@ addPlaylistBtn.addEventListener("click", function () {
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
     deleteBtn.textContent = "🗑️";
+
     deleteBtn.addEventListener("click", function () {
         container.remove();
     });
 
     container.appendChild(newInput);
     container.appendChild(deleteBtn);
-
     addPlaylistBtn.before(container);
 });
 
 // CALCULER LES PLAYLISTS
 calculateBtn.addEventListener("click", async function () {
-
     const playlistInputs = document.querySelectorAll(
-    "#playlistUrl, .extraPlaylist"
-);
+        "#playlistUrl, .extraPlaylist"
+    );
 
     const playlistIds = [];
 
-for (const input of playlistInputs) {
-    const playlistUrl = input.value.trim();
+    for (const input of playlistInputs) {
+        const playlistUrl = input.value.trim();
 
-    if (!playlistUrl) continue;
+        if (!playlistUrl) continue;
 
-    try {
-        const playlistId = new URL(playlistUrl).searchParams.get("list");
+        try {
+            const playlistId = new URL(playlistUrl).searchParams.get("list");
 
-        if (!playlistId) {
-            throw new Error("Invalid playlist link.");
+            if (!playlistId) {
+                throw new Error("Invalid playlist link.");
+            }
+
+            playlistIds.push(playlistId);
+        } catch (error) {
+            alert("Invalid YouTube playlist link.");
+            return;
         }
+    }
 
-        playlistIds.push(playlistId);
-
-    } catch (error) {
-        alert("Invalid YouTube playlist link.");
+    if (playlistIds.length === 0) {
+        alert("Enter at least one playlist.");
         return;
     }
-}
 
-if (playlistIds.length === 0) {
-    alert("Enter at least one playlist.");
-    return;
-}
+    const apiKey = "PASTE_YOUR_EXISTING_API_KEY_HERE";
 
-  
-
-    const apiKey = "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE"
-
-    if (!apiKey) {
+    if (!apiKey || apiKey === "PASTE_YOUR_EXISTING_API_KEY_HERE") {
         alert("API Key is required.");
         return;
     }
@@ -73,16 +69,15 @@ if (playlistIds.length === 0) {
     calculateBtn.textContent = "Calculating...";
 
     try {
-
         let videoIds = [];
 
         // PARCOURIR CHAQUE PLAYLIST
         for (const playlistId of playlistIds) {
-console.log("Lecture de la playlist :", playlistId)
+            console.log("Lecture de la playlist :", playlistId);
+
             let nextPageToken = "";
 
             do {
-
                 let url =
                     https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey};
 
@@ -98,19 +93,15 @@ console.log("Lecture de la playlist :", playlistId)
                 }
 
                 videoIds.push(
-                    ...data.items.map(item =>
-                        item.contentDetails.videoId
-                    )
+                    ...data.items.map(item => item.contentDetails.videoId)
                 );
 
                 nextPageToken = data.nextPageToken || "";
 
             } while (nextPageToken);
-
         }
-console.log("TOTAL VIDÉOS RÉCUPÉRÉES :", videoIds.length);
-        // SUPPRIMER LES DOUBLONS
-        
+
+        console.log("TOTAL VIDÉOS RÉCUPÉRÉES :", videoIds.length);
 
         if (videoIds.length === 0) {
             throw new Error("No videos found.");
@@ -118,10 +109,10 @@ console.log("TOTAL VIDÉOS RÉCUPÉRÉES :", videoIds.length);
 
         // RÉCUPÉRER LES DURÉES
         console.log("VIDÉOS À CALCULER :", videoIds.length);
-let totalSeconds = 0;
+
+        let totalSeconds = 0;
 
         for (let i = 0; i < videoIds.length; i += 50) {
-
             const ids = videoIds.slice(i, i + 50).join(",");
 
             const videosUrl =
@@ -154,7 +145,6 @@ let totalSeconds = 0;
 
         // VITESSES DE LECTURE
         function formatSpeed(speed) {
-
             const newTotal = Math.floor(totalSeconds / speed);
 
             const h = Math.floor(newTotal / 3600);
@@ -210,20 +200,16 @@ let totalSeconds = 0;
         document.getElementById("result").style.display = "block";
 
     } catch (error) {
-
         alert("Error: " + error.message);
 
     } finally {
-
         calculateBtn.disabled = false;
         calculateBtn.textContent = "Calculate Duration";
-
     }
 });
 
 // CONVERTIR LA DURÉE YOUTUBE EN SECONDES
 function parseDuration(duration) {
-
     const match = duration.match(
         /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/
     );
@@ -236,8 +222,3 @@ function parseDuration(duration) {
         Number(match[3] || 0)
     );
 }
-// RESET CALCULATOR
-document.getElementById("resetBtn").addEventListener("click", function () {
-document.getElementById("resetBtn").onclick = function() {
-    window.location.reload();
-};
