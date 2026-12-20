@@ -44,53 +44,36 @@ addPlaylistBtn.addEventListener("click", function () {
 // CALCULER LES PLAYLISTS
 calculateBtn.addEventListener("click", async function () {
 
-const playlistInputs = document.querySelectorAll(
-    "#playlistUrl, .extraPlaylist"
-);
+    const playlistInputs = document.querySelectorAll(
+        "#playlistUrl, .extraPlaylist"
+    );
 
-const playlistIds = [];
+    const playlistIds = [];
 
-for (const input of playlistInputs) {
-    const playlistUrl = input.value.trim();
+    for (const input of playlistInputs) {
+        const playlistUrl = input.value.trim();
 
-    if (!playlistUrl) continue;
+        if (!playlistUrl) continue;
 
-    try {
-        const playlistId = new URL(playlistUrl).searchParams.get("list");
+        try {
+            const playlistId = new URL(playlistUrl).searchParams.get("list");
 
-        if (!playlistId) {
-            throw new Error("Invalid playlist link.");
+            if (!playlistId) {
+                throw new Error("Invalid playlist link.");
+            }
+
+            playlistIds.push(playlistId);
+
+        } catch (error) {
+            alert("Invalid YouTube playlist link.");
+            return;
         }
-
-        playlistIds.push(playlistId);
-
-    } catch (error) {
-        alert("Invalid YouTube playlist link.");
-        return;
     }
-}
 
-if (playlistIds.length === 0) {
-    alert("Enter at least one playlist.");
-    return;
-}   
-}
-
-    playlistIds.push(match[1]);
-});
-
-if (playlistIds.length === 0) {
-    alert("Enter at least one playlist.");
-    return;
-}
     if (playlistIds.length === 0) {
         alert("Enter at least one playlist.");
         return;
     }
-
-    
-
-    calculateBtn.disabled = true;
     calculateBtn.textContent = "Calculating...";
 
     try {
