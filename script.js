@@ -237,3 +237,5 @@ function parseDuration(duration) {
         Number(match[3] || 0)
     );
 }
+// RESET CALCULATOR
+document.getElementById("resetBtn").addEventListener("click", function () {
