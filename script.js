@@ -45,32 +45,30 @@ addPlaylistBtn.addEventListener("click", function () {
 calculateBtn.addEventListener("click", async function () {
 
     const playlistInputs = document.querySelectorAll(
-    'input[id="playlistUrl"], input.extraPlaylist'
+    "#playlistUrl, .extraPlaylist"
 );
-    );
 
-    const playlistIds = [];
+const playlistIds = [];
 
-    for (const input of playlistInputs) {
-        const playlistUrl = input.value.trim();
+playlistInputs.forEach(input => {
+    const playlistUrl = input.value.trim();
 
-        if (!playlistUrl) continue;
+    if (!playlistUrl) return;
 
-        try {
-            const playlistId = new URL(playlistUrl).searchParams.get("list");
+    const match = playlistUrl.match(/[?&]list=([^&]+)/);
 
-            if (!playlistId) {
-                throw new Error("Invalid playlist link.");
-            }
-
-            playlistIds.push(playlistId);
-
-        } catch (error) {
-            alert("Invalid YouTube playlist link.");
-            return;
-        }
+    if (!match) {
+        alert("Invalid YouTube playlist link.");
+        return;
     }
 
+    playlistIds.push(match[1]);
+});
+
+if (playlistIds.length === 0) {
+    alert("Enter at least one playlist.");
+    return;
+}
     if (playlistIds.length === 0) {
         alert("Enter at least one playlist.");
         return;
