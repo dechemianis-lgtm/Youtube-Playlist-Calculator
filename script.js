@@ -28,7 +28,7 @@ addPlaylistBtn.addEventListener("click", function () {
 
 // CALCULER LES PLAYLISTS
 calculateBtn.addEventListener("click", async function () {
-alert("Calculate button works!");
+
     const playlistInputs = document.querySelectorAll(
     "#playlistUrl, .extraPlaylist"
 );
