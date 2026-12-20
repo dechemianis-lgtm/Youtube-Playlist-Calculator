@@ -93,10 +93,10 @@ calculateBtn.addEventListener("click", async function () {
             do {
 
                 let url =
-                    https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(playlistId)}&key=${apiKey};
+                    `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(playlistId)}&key=${apiKey}`;
 
                 if (nextPageToken) {
-                    url += &pageToken=${encodeURIComponent(nextPageToken)};
+                    url += `&pageToken=${encodeURIComponent(nextPageToken)}`;
                 }
 
                 const response = await fetch(url);
@@ -134,7 +134,7 @@ calculateBtn.addEventListener("click", async function () {
             const ids = videoIds.slice(i, i + 50).join(",");
 
             const videosUrl =
-                https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${apiKey};
+                `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${apiKey}`;
 
             const response = await fetch(videosUrl);
             const data = await response.json();
@@ -161,7 +161,7 @@ calculateBtn.addEventListener("click", async function () {
             videoIds.length;
 
         document.getElementById("totalDuration").textContent =
-            ${hours}h ${minutes}m ${seconds}s;
+            `${hours}h ${minutes}m ${seconds}s`;
 
         // VITESSES DE LECTURE
         function formatSpeed(speed) {
@@ -172,7 +172,7 @@ calculateBtn.addEventListener("click", async function () {
             const m = Math.floor((newTotal % 3600) / 60);
             const s = newTotal % 60;
 
-            return ${h}h ${m}m ${s}s;
+            return `${h}h ${m}m ${s}s`;
         }
 
         document.getElementById("speed125").textContent =
