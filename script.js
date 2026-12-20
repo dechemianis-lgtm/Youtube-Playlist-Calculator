@@ -2,7 +2,7 @@ const calculateBtn = document.getElementById("calculateBtn");
 const addPlaylistBtn = document.getElementById("addPlaylistBtn");
 
 // TA CLÉ API
-const apiKey = "REMPLACE_PAR_TA_CLE_API_ACTUELLE";
+const apiKey = "AIzaSyCvBynbgBOuECqzC7YScNK4gs4nny64qcE";
 
 console.log("JavaScript fonctionne");
 
