@@ -1,105 +1,53 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 <head>
-    <meta name="google-adsense-account" content="ca-pub-6521546949406840">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Playlist Calculator</title>
+    <meta name="google-adsense-account" content="ca-pub-6521546949406840">
+    <title>YouTube Playlist Calculator PRO</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>YouTube Playlist Calculator PRO</h1>
-  <p>Calculate YouTube playlist duration instantly.</p>
+    <h1>YouTube Playlist Calculator PRO</h1>
+    <p>Calculate YouTube playlist duration instantly.</p>
 </header>
-
-<section class="calculator">
-  <h2>Playlist Duration Calculator</h2>
-
-  <input
-    type="text"
-    id="playlistUrl"
-    placeholder="Paste your YouTube playlist URL"
-  >
-
-  <button id="calculateBtn">Calculate Duration</button>
-
-  <div id="result"></div>
-</section>
-
-<section>
-  <h2>YouTube Monetization Goals</h2>
-  <p>Track your progress towards 3,000 and 4,000 watch hours.</p>
-</section>
-<header>
-    <h1>YouTube Playlist Calculator</h1>
-    <p>Calculate the total duration of any YouTube playlist</p>
-</header>
-
 <main class="container">
-
     <section class="calculator">
         <h2>Playlist Duration Calculator</h2>
-
-        <label for="playlistUrl">YouTube Playlist URL</label>
-
-        <input
-            type="text"
-            id="playlistUrl"
-            placeholder="Paste your YouTube playlist link here"
-        ><button type="button" id="addPlaylistBtn">+ Add another playlist</button>
-
-        <button id="calculateBtn">
-            Calculate Duration
-        </button>
-
-        
-<div id="result" class="result" style="display: block;">
-            <h3>Playlist Results</h3>
-            <p>Total videos: <span id="videoCount">0</span></p>
- <p>Total duration: <span id="totalDuration">00:00:00</span></p>
-<hr>
-
-<h3>YouTube Monetization Goals</h3>
-
-<p>Target: 3,000 hours</p>
-<p>Remaining: <span id="remaining3000">3000</span> hours</p>
-<p>Progress: <span id="progress3000">0</span>%</p>
-
-<p>Target: 4,000 hours</p>
-<p>Remaining: <span id="remaining4000">4000</span> hours</p>
-<p>Progress: <span id="progress4000">0</span>%</p>
-<hr>
-
-<h3>Playlist Watching Time</h3>
-
-<p>Watching 2 hours/day:
-<span id="days2">0</span> days</p>
-
-<p>Watching 4 hours/day:
-<span id="days4">0</span> days</p>
-
-<p>Watching 6 hours/day:
-<span id="days6">0</span> days</p>
-
-<p>Watching 8 hours/day:
-<span id="days8">0</span> days</p>
-<p>At 1.25x speed: <span id="speed125">00:00:00</span></p>
-
-<p>At 1.5x speed: <span id="speed150">00:00:00</span></p>
-<p>At 1.75x speed: <span id="speed175">00:00:00</span></p>
-<p>At 2x speed: <span id="speed200">00:00:00</span></p>       </div>
-
-    </section>
-
+    <label for="playlistUrl">YouTube Playlist URL</label>
+    <input type="text" id="playlistUrl"
+           placeholder="Paste your YouTube playlist link here">
+    <button type="button" id="addPlaylistBtn">+ Add another playlist</button>
+    <button type="button" id="calculateBtn">Calculate Duration</button>
+    <div id="result" class="result" style="display:none;">
+        <h3>Playlist Results</h3>
+        <p>Total videos: <span id="videoCount">0</span></p>
+        <p>Total duration: <span id="totalDuration">00:00:00</span></p>
+        <hr>
+        <h3>YouTube Monetization Goals</h3>
+        <p>Target: 3,000 hours</p>
+        <p>Remaining: <span id="remaining3000">3000</span> hours</p>
+        <p>Progress: <span id="progress3000">0</span>%</p>
+        <p>Target: 4,000 hours</p>
+        <p>Remaining: <span id="remaining4000">4000</span> hours</p>
+        <p>Progress: <span id="progress4000">0</span>%</p>
+        <hr>
+        <h3>Playlist Watching Time</h3>
+        <p>Watching 2 hours/day: <span id="days2">0</span> days</p>
+        <p>Watching 4 hours/day: <span id="days4">0</span> days</p>
+        <p>Watching 6 hours/day: <span id="days6">0</span> days</p>
+        <p>Watching 8 hours/day: <span id="days8">0</span> days</p>
+        <p>At 1.25x speed: <span id="speed125">00:00:00</span></p>
+        <p>At 1.5x speed: <span id="speed150">00:00:00</span></p>
+        <p>At 1.75x speed: <span id="speed175">00:00:00</span></p>
+        <p>At 2x speed: <span id="speed200">00:00:00</span></p>
+    </div>
+</section>
 </main>
-
 <footer>
     <p>My YouTube Playlist Calculator © 2026</p>
 </footer>
-
 <script src="script.js"></script>
-
 </body>
 </html>
