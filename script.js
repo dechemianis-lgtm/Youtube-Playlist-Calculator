@@ -1,4 +1,4 @@
-alert("SCRIPT CHARGE");
+
 const calculateBtn = document.getElementById("calculateBtn");
 const addPlaylistBtn = document.getElementById("addPlaylistBtn");
 
