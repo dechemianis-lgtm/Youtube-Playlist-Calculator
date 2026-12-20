@@ -44,8 +44,8 @@ addPlaylistBtn.addEventListener("click", function () {
 // CALCULER LES PLAYLISTS
 calculateBtn.addEventListener("click", async function () {
 
-   const playlistInputs = document.querySelectorAll(
-    'input[id="playlistUrl"], input.extraPlaylist'
+const playlistInputs = document.querySelectorAll(
+    "#playlistUrl, .extraPlaylist"
 );
 
 const playlistIds = [];
@@ -68,6 +68,12 @@ for (const input of playlistInputs) {
         alert("Invalid YouTube playlist link.");
         return;
     }
+}
+
+if (playlistIds.length === 0) {
+    alert("Enter at least one playlist.");
+    return;
+}   
 }
 
     playlistIds.push(match[1]);
