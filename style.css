@@ -512,3 +512,15 @@ td,th{border-color:#484848}
 .benefit-item span{color:#b0b0b0}
 .brand-name{color:#fff}
 .brand-name span{color:#22c55e}
+
+
+/* Keep the main Calculate button orange */
+#calculateBtn{
+  background:#ff8a00 !important;
+  color:#1e1e1e !important;
+  border:1px solid #ff8a00 !important;
+}
+#calculateBtn:hover{
+  background:#e87900 !important;
+  border-color:#e87900 !important;
+}
