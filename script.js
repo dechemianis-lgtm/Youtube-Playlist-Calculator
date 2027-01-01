@@ -104,8 +104,8 @@ function renderResult(data, playlistCount) {
 }
 
 calculateBtn.addEventListener("click", async () => {
-  const values = [$("playlistUrl").value, ...[...document.querySelectorAll(".extraPlaylist")].map(input => input.value)]
-    .map(value => value.trim()).filter(Boolean);
+  const values = [$("playlistUrl").value.split(/\\r?\\n/), ...[...document.querySelectorAll(".extraPlaylist")].map(input => input.value)]
+    .flat().map(value => value.trim()).filter(Boolean);
   if (!values.length) {
     setStatus("Paste a YouTube playlist link to get started.", true);
     $("playlistUrl").focus();
@@ -140,7 +140,7 @@ calculateBtn.addEventListener("click", async () => {
   }
 });
 $("playlistUrl").addEventListener("keydown", event => {
-  if (event.key === "Enter") calculateBtn.click();
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) calculateBtn.click();
 });
 $("resetBtn").addEventListener("click", () => {
   $("playlistUrl").value = "";
