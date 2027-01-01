@@ -524,3 +524,7 @@ td,th{border-color:#484848}
   background:#e87900 !important;
   border-color:#e87900 !important;
 }
+
+
+/* Set only the PlaylistLength part of the wordmark to light gray */
+.brand-name{color:#d3d3d3 !important}
