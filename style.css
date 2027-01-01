@@ -387,3 +387,29 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
   background:#373354;
   color:#fff;
 }
+
+
+/* Compact benefit row and three-step instructions on the homepage */
+.benefits-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  padding-top:30px;
+  padding-bottom:8px;
+}
+.benefit-item{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:18px 20px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--paper);
+}
+.benefit-item strong{color:var(--ink);font-size:1rem}
+.benefit-item span{color:var(--muted);font-size:.88rem}
+.how-section .step-number{font-size:1.5rem}
+@media(max-width:680px){
+  .benefits-strip{grid-template-columns:1fr;gap:10px;padding-top:20px}
+  .benefit-item{padding:14px 16px}
+}
