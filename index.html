@@ -1,76 +1,68 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta name="google-adsense-account" content="ca-pub-6521546949406840">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-6521546949406840">
-    <title>YouTube Playlist Calculator PRO</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate the total runtime of a YouTube playlist, compare playback speeds, plan study sessions and estimate how long a playlist will take to finish.">
+  <meta name="google-adsense-account" content="ca-pub-6521546949406840">
+  <title>YouTube Playlist Length Calculator — PlaylistLengthPro</title>
+  <link rel="canonical" href="https://playlistlengthpro.com/">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PlaylistLengthPro YouTube Playlist Length Calculator","url":"https://playlistlengthpro.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"A free tool to calculate YouTube playlist runtime and plan viewing time."}
+  </script>
 </head>
 <body>
-<header>
-    <h1>YouTube Playlist Calculator PRO</h1>
-    <p>Calculate YouTube playlist duration instantly.</p>
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="/">PlaylistLength<span>Pro</span></a><div class="nav-links"><a href="#calculator">Calculator</a><a href="/guides.html">Guides</a><a href="/about.html">About</a></div></nav>
+  <div class="hero wrap"><p class="eyebrow">FREE YOUTUBE PLANNING TOOL</p><h1>How long is that YouTube playlist?</h1><p class="hero-copy">Get the full runtime before you press play. Add playlists, compare playback speeds and build a realistic viewing plan.</p><a class="hero-link" href="#calculator">Calculate a playlist <span aria-hidden="true">↓</span></a></div>
 </header>
-<main class="container">
-    <section class="calculator">
-        <h2>Playlist Duration Calculator</h2>
-    <label for="playlistUrl">YouTube Playlist URL</label>
-    <input type="text" id="playlistUrl"
-           placeholder="Paste your YouTube playlist link here">
-    <button type="button" id="addPlaylistBtn">+ Add another playlist</button>
-    <button type="button" id="calculateBtn">Calculate Duration</button>
-    <div id="result" class="result" style="display:none;">
-        <h3>Playlist Results</h3>
-        <p>Total videos: <span id="videoCount">0</span></p>
-        <p>Total duration: <span id="totalDuration">00:00:00</span></p>
-        <hr>
-        <h3>YouTube Monetization Goals</h3>
-        <p>Target: 3,000 hours</p>
-        <p>Remaining: <span id="remaining3000">3000</span> hours</p>
-        <p>Progress: <span id="progress3000">0</span>%</p>
-        <p>Target: 4,000 hours</p>
-        <p>Remaining: <span id="remaining4000">4000</span> hours</p>
-        <p>Progress: <span id="progress4000">0</span>%</p>
-        <hr>
-        <h3>Playlist Watching Time</h3>
-        <p>Watching 2 hours/day: <span id="days2">0</span> days</p>
-        <p>Watching 4 hours/day: <span id="days4">0</span> days</p>
-        <p>Watching 6 hours/day: <span id="days6">0</span> days</p>
-        <p>Watching 8 hours/day: <span id="days8">0</span> days</p>
-        <p>At 1.25x speed: <span id="speed125">00:00:00</span></p>
-        <p>At 1.5x speed: <span id="speed150">00:00:00</span></p>
-        <p>At 1.75x speed: <span id="speed175">00:00:00</span></p>
-        <p>At 2x speed: <span id="speed200">00:00:00</span></p>
-    </div>
+<main>
+<section id="calculator" class="wrap calculator-section">
+  <div class="section-heading"><p class="eyebrow">THE PLAYLIST CALCULATOR</p><h2>Calculate playlist length</h2><p>Paste a public YouTube playlist URL. You can combine several playlists in one calculation.</p></div>
+  <div class="calculator card">
+    <label for="playlistUrl">YouTube playlist URL</label>
+    <input id="playlistUrl" type="url" placeholder="https://www.youtube.com/playlist?list=..." autocomplete="url">
+    <div id="extraPlaylists"></div>
+    <div class="button-row"><button id="addPlaylistBtn" class="button secondary" type="button">+ Add another playlist</button><button id="calculateBtn" class="button primary" type="button">Calculate total length</button><button id="resetBtn" class="button text-button" type="button">Clear</button></div>
+    <p class="small muted">The calculator reads publicly available playlist and video details. Private, deleted or unavailable videos may not be included.</p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="result" class="results" hidden aria-live="polite">
+      <h3>Your playlist summary</h3>
+      <div class="stats-grid"><div class="stat"><span>Videos counted</span><strong id="videoCount">0</strong></div><div class="stat"><span>Total runtime</span><strong id="totalDuration">0h 0m</strong></div><div class="stat"><span>Playlists entered</span><strong id="playlistCount">0</strong></div></div>
+      <h3>Runtime at different speeds</h3><p class="muted">These estimates assume every video is watched continuously at the selected speed.</p>
+      <div class="table-wrap"><table><thead><tr><th>Playback speed</th><th>Estimated time</th><th>Time saved</th></tr></thead><tbody id="speedRows"></tbody></table></div>
+      <h3>Plan your viewing sessions</h3><p class="muted">Approximate number of days needed to finish the playlist at normal speed.</p>
+      <div class="table-wrap"><table><thead><tr><th>Viewing per day</th><th>Days to finish</th></tr></thead><tbody id="daysRows"></tbody></table></div>
+      <p class="notice">This is a runtime and planning estimate, not a prediction of YouTube monetization eligibility or valid public watch hours.</p>
+    </section>
+  </div>
 </section>
+<section class="wrap content-section">
+  <div class="section-heading"><p class="eyebrow">UNDERSTAND YOUR RESULTS</p><h2>What does playlist length tell you?</h2></div>
+  <div class="content-grid"><article class="card"><h3>Plan a course or study schedule</h3><p>A long playlist can be easier to manage when you divide it into daily sessions. Use the total runtime and the daily viewing estimates to set a pace that leaves room for notes, practice and breaks.</p></article><article class="card"><h3>Compare playback speeds</h3><p>Faster playback reduces elapsed viewing time, but it does not change the actual duration of the videos. Choose a speed that lets you understand the material rather than treating the shortest estimate as the best one.</p></article><article class="card"><h3>Combine related playlists</h3><p>Add multiple public playlists to estimate the total time for a learning path or a collection of series. Repeated videos are counted once in the combined result.</p></article></div>
+</section>
+<section class="wrap content-section guide-copy">
+  <div class="section-heading"><p class="eyebrow">HOW IT WORKS</p><h2>How to calculate a YouTube playlist's total duration</h2></div>
+  <ol class="steps"><li><strong>Copy the playlist link.</strong> Open the playlist on YouTube and copy its URL from the address bar or share menu.</li><li><strong>Paste the link above.</strong> The calculator reads the playlist ID from the URL. Make sure the playlist is public or otherwise accessible to the YouTube Data API.</li><li><strong>Add more playlists if needed.</strong> Use the add button to include other playlists in the same estimate.</li><li><strong>Run the calculation.</strong> The tool retrieves the available video IDs and their published durations, then adds the durations together.</li><li><strong>Use the planning estimates.</strong> Compare playback speeds or choose a daily viewing target to understand how to fit the playlist into your schedule.</li></ol>
+  <h2>How is the total runtime calculated?</h2><p>Each available video has a duration supplied by YouTube in an ISO 8601 format. The calculator converts each duration into seconds, adds the seconds across the selected playlists and converts the total into hours, minutes and seconds. When two selected playlists contain the same video, the video is counted once in the combined total.</p>
+  <p>The result can differ from what you expect if videos are private, deleted, region-restricted or unavailable through the API. Live streams, premieres and recently changed videos can also have unusual availability or duration data. For that reason, treat the result as a practical estimate of the videos currently accessible to the calculator.</p>
+  <h2>Does playlist runtime equal YouTube watch hours?</h2><p>No. Playlist runtime is the sum of video durations. YouTube watch time is the amount of time viewers actually spend watching eligible content. It depends on real viewing activity and YouTube's current channel monetization rules. A playlist that is 100 hours long does not automatically create 100 public watch hours, and this calculator cannot verify monetization eligibility.</p>
+  <p>For official eligibility details, check the <a href="https://support.google.com/youtube/answer/72851" target="_blank" rel="noopener noreferrer">YouTube Partner Program requirements</a> in YouTube Help. Requirements can change and may differ by feature or region.</p>
+</section>
+<section class="wrap content-section faq">
+  <div class="section-heading"><p class="eyebrow">COMMON QUESTIONS</p><h2>YouTube playlist calculator FAQ</h2></div>
+  <details><summary>Is PlaylistLengthPro free?</summary><p>Yes. The calculator is free to use and does not require you to create an account.</p></details>
+  <details><summary>Can I calculate more than one playlist?</summary><p>Yes. Add additional playlist URL fields and calculate them together. Duplicate videos across the selected playlists are counted once.</p></details>
+  <details><summary>Why does a playlist show fewer videos than YouTube?</summary><p>Some videos may be private, deleted, restricted or unavailable to the API. The calculator can only total videos whose details can be retrieved.</p></details>
+  <details><summary>Can I calculate a private playlist?</summary><p>No. This tool is designed for publicly accessible playlist information and does not ask for your Google password or access to your YouTube account.</p></details>
+  <details><summary>Does 2× playback change the playlist's actual duration?</summary><p>No. It estimates the elapsed time needed to watch the same videos at double speed. The original runtime remains unchanged.</p></details>
+  <details><summary>Does the result count as YouTube monetization watch hours?</summary><p>No. It is only a sum of video runtimes. Eligible public watch hours are measured by YouTube from actual viewer activity and are subject to YouTube's rules.</p></details>
+  <details><summary>Why can a calculation fail?</summary><p>Common reasons include an invalid playlist link, a playlist that is not public, a temporary network problem or an unavailable API service. Check the link and try again later.</p></details>
+  <details><summary>Do you store the playlists I enter?</summary><p>The calculator processes the playlist URLs to retrieve video information. It does not require an account. See the Privacy Policy for more information about site and third-party services.</p></details>
+</section>
+<section class="wrap cta"><h2>Make your next watch session easier to plan.</h2><p>Calculate the runtime, choose a pace and break a long playlist into manageable sessions.</p><a class="button primary" href="#calculator">Try the calculator</a></section>
 </main>
-<footer>
-    <p>My YouTube Playlist Calculator © 2026</p>
-</footer>
-<script src="script.js"></script>
-   <footer>
-  <hr>
-  <a href="/about.html">About Us</a> |
-  <a href="/contact.html">Contact Us</a> |
-  <a href="/privacy.html">Privacy Policy</a> |
-  <a href="/terms.html">Terms of Service</a>
-</footer>
-    <section id="faq">
-  <h2>Frequently Asked Questions</h2>
-  <h3>What is YouTube Playlist Calculator?</h3>
-  <p>It is a free online tool that calculates the total duration of a YouTube playlist.</p>
-  <h3>How do I calculate a playlist's total duration?</h3>
-  <p>Simply paste your YouTube playlist link into the calculator and click the Calculate button.</p>
-  <h3>Can I calculate multiple playlists?</h3>
-  <p>Yes. You can add multiple playlists and calculate their combined duration.</p>
-  <h3>Is YouTube Playlist Calculator free?</h3>
-  <p>Yes. The calculator is free to use.</p>
-  <h3>Does the calculator work on mobile devices?</h3>
-  <p>The website is designed to be accessible on different devices, including smartphones and computers.</p>
-  <h3>Is this tool affiliated with YouTube?</h3>
-  <p>No. This is an independent tool and is not affiliated with or endorsed by YouTube or Google.</p>
-</section>
-</body>
-</html>
+<footer class="site-footer"><div class="wrap footer-inner"><div><a class="brand" href="/">PlaylistLength<span>Pro</span></a><p class="small">An independent tool for planning YouTube viewing time.</p></div><nav aria-label="Footer navigation"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav><p class="small">© 2027 PlaylistLengthPro. YouTube is a trademark of Google LLC. This independent website is not affiliated with or endorsed by YouTube or Google.</p></div></footer>
+<script src="/script.js" defer></script>
+</body></html>
