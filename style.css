@@ -428,3 +428,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
   flex-basis:26px;
 }
 .brand{gap:7px}
+
+
+/* Exact brand icon size requested: 0.9cm square */
+.brand-mark{
+  width:0.9cm;
+  height:0.9cm;
+  flex-basis:0.9cm;
+}
