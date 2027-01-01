@@ -450,3 +450,65 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
 /* Brand wordmark colors: PlaylistLength white, Pro green */
 .brand-name{color:#ffffff}
 .brand-name span{color:#22c55e}
+
+
+/* Dark charcoal and light-gray theme with orange accents */
+:root{
+  color-scheme:dark;
+  --ink:#e2e2e2;
+  --muted:#b0b0b0;
+  --line:#484848;
+  --paper:#303030;
+  --bg:#242424;
+  --blue:#ff8a00;
+  --blue-dark:#e87900;
+  --lime:#ff8a00;
+}
+body{background:#242424;color:#e2e2e2}
+.site-header,.site-footer{
+  background:#1d1d1d;
+  color:#e2e2e2;
+}
+.site-header{background-image:radial-gradient(ellipse at 78% 35%,#49301b 0,transparent 38%),#1d1d1d}
+.nav{border-color:#484848}
+.nav-links a,.footer-inner nav a{color:#d0d0d0}
+.nav-links a:hover,.footer-inner nav a:hover{color:#ff9a1f}
+.hero h1,.section-block h2,.calculator-page-title,.calculator h1,.calculator h2,.calculator h3,
+.content-grid h3,.faq summary,.legal-main h1,.legal-main h2{color:#e2e2e2}
+.hero-copy,.calculator-lead,.calculator-band .calculator-intro>p:not(.eyebrow),
+.content-grid p,.guide-copy p,.steps,.faq details p,.legal-main p,.legal-main li{color:#bdbdbd}
+.eyebrow,.hero .eyebrow{color:#ff9a1f}
+.hero h1 em,.section-block h2 em,.calculator-intro h2 em,.trust-layout h2 em,
+.faq-section h2 em,.final-cta h2 em{color:#ff8a00}
+.card,.benefit-item,.faq details{background:#303030;border-color:#484848}
+.card{box-shadow:0 12px 35px #0005}
+.calculator-band{background:#242424;border-color:#484848}
+.calculator-page-title{color:#e2e2e2}
+.calculator-lead{color:#bdbdbd}
+input,textarea,select,.calculator input,.calculator textarea{
+  background:#202020;color:#e2e2e2;border-color:#555;
+}
+input::placeholder,textarea::placeholder{color:#999}
+input:focus,textarea:focus,select:focus{outline-color:#ff8a0040;border-color:#ff8a00}
+.button.primary,.primary{background:#ff8a00;color:#1e1e1e}
+.button.primary:hover,.primary:hover{background:#e87900}
+.button.secondary,.secondary{background:#414141;color:#e2e2e2;border:1px solid #5a5a5a}
+.text-button{color:#c2c2c2}
+.remove-button{background:#383838;color:#e2e2e2;border-color:#555}
+.status{color:#ffad42}
+.results{border-color:#484848}
+.stat{background:#3a3a3a}
+.stat span,.muted{color:#b0b0b0}
+th{background:#3a3a3a;color:#e2e2e2}
+td,th{border-color:#484848}
+.notice{background:#49351f;border-left-color:#ff8a00;color:#f0d7b8}
+.cta{background:#383027}
+.cta p{color:#c7b9a8}
+.nav-cta{border-color:#ff8a00;color:#ffad42}
+.nav-cta:hover{background:#ff8a00;color:#1e1e1e}
+.paste-url-button{background:#414141;color:#f0f0f0;border-color:#ff8a00}
+.paste-url-button:hover{background:#594027;color:#fff;border-color:#ffad42}
+.benefit-item strong{color:#e2e2e2}
+.benefit-item span{color:#b0b0b0}
+.brand-name{color:#fff}
+.brand-name span{color:#22c55e}
