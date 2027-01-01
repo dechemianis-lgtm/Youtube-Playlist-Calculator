@@ -59,7 +59,7 @@ $("pasteUrlBtn").addEventListener("click", async () => {
     }
     const field = $("playlistUrl");
     field.value = field.value.trim()
-      ? field.value.trimEnd() + "\\n" + pastedText
+      ? field.value.trimEnd() + "\n" + pastedText
       : pastedText;
     field.focus();
     setStatus("Playlist URL pasted.");
@@ -125,7 +125,7 @@ function renderResult(data, playlistCount) {
 }
 
 calculateBtn.addEventListener("click", async () => {
-  const values = [$("playlistUrl").value.split(/[\\r\\n]+/), ...[...document.querySelectorAll(".extraPlaylist")].map(input => input.value)]
+  const values = [$("playlistUrl").value.split(/[\r\n]+/), ...[...document.querySelectorAll(".extraPlaylist")].map(input => input.value)]
     .flat().map(value => value.trim()).filter(Boolean);
   if (!values.length) {
     setStatus("Paste a YouTube playlist link to get started.", true);
