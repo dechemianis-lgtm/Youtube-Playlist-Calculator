@@ -321,3 +321,46 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
 .calculator-band .calculator{
   max-width:calc(400px + 4cm);
 }
+
+
+/* Exact requested URL field dimensions: 22cm wide by 1.5cm high */
+.calculator-band > .wrap.calculator-layout-simple{
+  width:min(calc(22cm + 60px),calc(100% - 40px));
+  max-width:calc(22cm + 60px);
+}
+.calculator-band .calculator{
+  width:100%;
+  max-width:calc(22cm + 60px);
+}
+.calculator-band .calculator .playlist-input-wrap{
+  width:100%;
+}
+.calculator-band .calculator .playlist-input-wrap #playlistUrl{
+  display:block;
+  box-sizing:border-box;
+  width:22cm;
+  max-width:100%;
+  height:1.5cm;
+  min-height:1.5cm;
+  padding:8px 92px 8px 14px;
+  resize:none;
+}
+.paste-url-button{
+  top:50%;
+  right:10px;
+  transform:translateY(-50%);
+}
+@media(max-width:620px){
+  .calculator-band > .wrap.calculator-layout-simple{
+    width:calc(100% - 30px);
+    max-width:none;
+  }
+  .calculator-band .calculator{
+    max-width:100%;
+  }
+  .calculator-band .calculator .playlist-input-wrap #playlistUrl{
+    width:100%;
+    height:1.5cm;
+    min-height:1.5cm;
+  }
+}
