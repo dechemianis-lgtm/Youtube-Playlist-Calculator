@@ -21,7 +21,7 @@
   <div class="hero wrap hero-simple">
     <p class="eyebrow">FREE YOUTUBE PLAYLIST CALCULATOR</p>
     <h1>How long is your <em>YouTube playlist?</em></h1>
-    <p class="hero-copy">Paste a playlist link to get its total watch time in seconds. No account required.</p>
+    <p class="hero-copy">Find the total watch time of public YouTube playlists, compare playback speeds and plan your viewing schedule. Free and easy to use.</p>
     <div class="hero-proof"><span>Free to use</span><span>Public playlists</span><span>Clear results</span></div>
   </div>
 </header>
@@ -35,12 +35,12 @@
       <p class="small muted">Private, deleted or unavailable videos may not be included in the result.</p>
     </div>
     <div class="calculator card">
-      <label for="playlistUrl">YouTube playlist URL</label>
-      <input id="playlistUrl" type="url" placeholder="Paste your playlist link here" autocomplete="url" aria-describedby="inputHelp">
-      <p id="inputHelp" class="small muted">Example: youtube.com/playlist?list=…</p>
+      <label for="playlistUrl">Paste your YouTube playlist URL</label>
+      <textarea id="playlistUrl" rows="3" placeholder="Paste one or more playlist links here — one URL per line" aria-describedby="inputHelp"></textarea>
+      <p id="inputHelp" class="small muted">You can paste several public playlist links, one per line. YouTube and YouTube Music links are supported.</p>
       <details class="advanced-playlists">
         <summary>Calculate more than one playlist</summary>
-        <p class="small muted">Add up to 10 public playlists. Repeated videos are counted once.</p>
+        <p class="small muted">Add more playlists below, up to 10 in total. Duplicate playlist links are ignored.</p>
         <div id="extraPlaylists"></div>
         <button id="addPlaylistBtn" class="button secondary" type="button">+ Add another playlist</button>
       </details>
@@ -78,6 +78,33 @@
       </section>
     </div>
   </div>
+</section>
+
+<section class="wrap section-block how-section">
+  <div class="section-heading"><p class="eyebrow">THREE SIMPLE STEPS</p><h2>How to calculate your <em>playlist time.</em></h2><p class="section-intro">Get a useful estimate before you start watching.</p></div>
+  <div class="steps-grid">
+    <article class="step-card"><span class="step-number">01</span><h3>Copy your playlist link</h3><p>Open a public playlist on YouTube or YouTube Music and copy its address from your browser.</p></article>
+    <article class="step-card"><span class="step-number">02</span><h3>Paste and calculate</h3><p>Paste the link into the calculator. Add other playlists if you want a combined total, then select Calculate.</p></article>
+    <article class="step-card"><span class="step-number">03</span><h3>Plan your viewing</h3><p>See the available video time, compare playback speeds and estimate how many days you need.</p></article>
+  </div>
+</section>
+<section class="wrap section-block feature-section">
+  <div class="section-heading"><p class="eyebrow">BUILT FOR PLAYLIST PLANNING</p><h2>Useful details, <em>one clear result.</em></h2><p class="section-intro">The essentials to understand the time commitment of a playlist.</p></div>
+  <div class="feature-grid">
+    <article><h3>Combine playlists</h3><p>Calculate the total duration of several public playlists together.</p></article>
+    <article><h3>Compare playback speeds</h3><p>Estimate your viewing time at common playback speeds, from normal to 2×.</p></article>
+    <article><h3>Plan by day</h3><p>Choose a daily viewing target and estimate how long it may take to finish.</p></article>
+    <article><h3>YouTube and YouTube Music</h3><p>Use public playlist links from either service.</p></article>
+  </div>
+</section>
+<section class="method-band">
+  <div class="wrap method-layout"><div><p class="eyebrow">CLEAR AND TRANSPARENT</p><h2>How the duration <em>is calculated.</em></h2><p>We total the video durations that YouTube makes available for the public playlist. Playback estimates are calculated from that total.</p></div>
+    <div class="method-points"><article><b>1. Read playlist videos</b><p>The calculator retrieves the publicly available video entries.</p></article><article><b>2. Add video durations</b><p>Each available duration is converted to seconds and added to the total.</p></article><article><b>3. Explain unavailable items</b><p>Private, deleted or restricted videos may not provide duration information and can be excluded.</p></article></div>
+  </div>
+</section>
+<section class="wrap section-block why-section">
+  <div class="section-heading"><p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p><h2>Why know your <em>playlist length?</em></h2><p class="section-intro">A clear total makes it easier to decide when and how to watch.</p></div>
+  <div class="why-grid"><article><h3>Plan a course</h3><p>Estimate the time needed for a series of lessons and spread it across your week.</p></article><article><h3>Watch at your pace</h3><p>Compare normal playback with faster speeds before choosing a comfortable pace.</p></article><article><h3>Fit your routine</h3><p>Check whether a playlist fits your available time for study, exercise or entertainment.</p></article></div>
 </section>
 <section class="wrap section-block compact-section">
   <div class="section-top"><div><p class="eyebrow">MORE YOUTUBE TOOLS</p><h2>Everything you need, <em>without the clutter.</em></h2><p class="section-intro">Simple tools for playback speed, watch-time planning and video durations.</p></div><a class="arrow-link" href="/tools.html">Explore all tools ↗</a></div>
