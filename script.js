@@ -104,7 +104,7 @@ function renderResult(data, playlistCount) {
 }
 
 calculateBtn.addEventListener("click", async () => {
-  const values = [$("playlistUrl").value.split(/\\r?\\n/), ...[...document.querySelectorAll(".extraPlaylist")].map(input => input.value)]
+  const values = [$("playlistUrl").value.split(/[\\r\\n]+/), ...[...document.querySelectorAll(".extraPlaylist")].map(input => input.value)]
     .flat().map(value => value.trim()).filter(Boolean);
   if (!values.length) {
     setStatus("Paste a YouTube playlist link to get started.", true);
