@@ -49,6 +49,27 @@ function addPlaylistField() {
 }
 $("addPlaylistBtn").addEventListener("click", addPlaylistField);
 
+$("pasteUrlBtn").addEventListener("click", async () => {
+  const pasteBtn = $("pasteUrlBtn");
+  try {
+    const pastedText = await navigator.clipboard.readText();
+    if (!pastedText) {
+      setStatus("Your clipboard is empty.", true);
+      return;
+    }
+    const field = $("playlistUrl");
+    field.value = field.value.trim()
+      ? field.value.trimEnd() + "\\n" + pastedText
+      : pastedText;
+    field.focus();
+    setStatus("Playlist URL pasted.");
+  } catch {
+    setStatus("Clipboard access is unavailable. Click the URL field and press Ctrl+V.", true);
+    $("playlistUrl").focus();
+  }
+});
+
+
 const copySiteLinkBtn = $("copySiteLinkBtn");
 copySiteLinkBtn.addEventListener("click", async () => {
   const shareStatus = $("shareStatus");
