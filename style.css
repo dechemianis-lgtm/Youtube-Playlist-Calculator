@@ -413,3 +413,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
   .benefits-strip{grid-template-columns:1fr;gap:10px;padding-top:20px}
   .benefit-item{padding:14px 16px}
 }
+
+
+/* Brand play-timer mark inspired by the supplied icon */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-mark{display:block;flex:0 0 38px;width:38px;height:38px}
+.brand-name{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1}
