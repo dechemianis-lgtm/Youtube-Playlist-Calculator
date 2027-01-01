@@ -445,3 +445,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
   line-height:1;
 }
 .brand-name i{display:none}
+
+
+/* Brand wordmark colors: PlaylistLength white, Pro green */
+.brand-name{color:#ffffff}
+.brand-name span{color:#22c55e}
