@@ -256,3 +256,49 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
   .calculator-page-title{font-size:2rem}
   .calculator-band .calculator #playlistUrl{min-height:135px}
 }
+
+
+/* Keep the URL input as the first and most prominent homepage element */
+.calculator-band > .wrap.calculator-layout-simple{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:min(900px,calc(100% - 40px));
+  max-width:900px;
+  padding-top:18px;
+  padding-bottom:36px;
+  gap:0;
+}
+.calculator-band .calculator-intro{display:none}
+.calculator-band .calculator{
+  width:100%;
+  max-width:800px;
+  margin:0 auto;
+  padding:30px;
+}
+.calculator-page-title{
+  margin:0 0 7px;
+  font-size:clamp(1.8rem,3.8vw,2.45rem);
+  line-height:1.12;
+  letter-spacing:-.05em;
+  color:#f5f4ff;
+}
+.calculator-lead{
+  margin:0 0 22px;
+  max-width:700px;
+  color:#b9b8cc;
+  font-size:.95rem;
+}
+.calculator-band .calculator #playlistUrl{
+  min-height:190px;
+}
+@media(max-width:620px){
+  .calculator-band > .wrap.calculator-layout-simple{
+    width:calc(100% - 30px);
+    padding-top:14px;
+    padding-bottom:26px;
+  }
+  .calculator-band .calculator{padding:21px}
+  .calculator-band .calculator #playlistUrl{min-height:150px}
+  .calculator-page-title{font-size:1.9rem}
+}
