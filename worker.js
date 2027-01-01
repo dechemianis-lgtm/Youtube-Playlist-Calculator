@@ -122,8 +122,21 @@ async function calculate(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/health") {
+      return json({
+        ok: true,
+        youtubeApiKeyConfigured: Boolean(env?.YOUTUBE_API_KEY),
+        assetsConfigured: Boolean(env?.ASSETS)
+      });
+    }
     if (url.pathname === "/api/playlist") {
       return calculate(request, env);
+    }
+    if (!env?.ASSETS || typeof env.ASSETS.fetch !== "function") {
+      return new Response("Site assets are not available in this Worker environment.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+      });
     }
     return env.ASSETS.fetch(request);
   }
