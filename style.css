@@ -76,3 +76,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
  .calculator-actions .primary{min-width:0}
  .footer-grid{grid-template-columns:1fr}
 }
+
+
+/* Compact social sharing row below the main calculator action */
+.share-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px;padding-top:15px;border-top:1px solid #34354e}
+.share-label{font-size:.84rem;font-weight:750;color:#c7c6dc;margin-right:3px}
+.share-button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 11px;border:1px solid #454660;border-radius:8px;background:#25263e;color:#e5e4f2;text-decoration:none;font:inherit;font-size:.76rem;font-weight:650;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.share-button:hover{background:#343550;border-color:#8279b7}
+.share-status{min-height:1.2em;margin:5px 0 0;color:#c8f36a;font-size:.76rem}
+@media(max-width:480px){.share-row{gap:7px}.share-button{padding:6px 9px;font-size:.72rem}}
