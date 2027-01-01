@@ -206,3 +206,53 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
     width:calc(100% - 30px);
   }
 }
+
+
+/* Homepage layout inspired by Playlist Length Calc: compact heading, calculator first */
+.calculator-band{
+  margin-top:0;
+  padding:30px 0 48px;
+  background:#111225;
+  border-top:0;
+}
+.calculator-band > .wrap.calculator-layout-simple{
+  width:min(900px,calc(100% - 40px));
+  max-width:900px;
+  gap:18px;
+  padding-top:22px;
+  padding-bottom:28px;
+}
+.calculator-band .calculator-intro{
+  max-width:800px;
+  padding:0;
+  text-align:left;
+}
+.calculator-page-title{
+  margin:0 0 10px;
+  font-size:clamp(2rem,4.2vw,2.7rem);
+  line-height:1.12;
+  letter-spacing:-.05em;
+  color:#f5f4ff;
+}
+.calculator-band .calculator-intro>p:not(.eyebrow){
+  margin:0;
+  max-width:760px;
+  color:#b9b8cc;
+  font-size:.98rem;
+}
+.calculator-band .calculator{
+  max-width:800px;
+}
+.calculator-band .calculator #playlistUrl{
+  min-height:170px;
+}
+@media(max-width:620px){
+  .calculator-band{padding:18px 0 34px}
+  .calculator-band > .wrap.calculator-layout-simple{
+    width:calc(100% - 30px);
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .calculator-page-title{font-size:2rem}
+  .calculator-band .calculator #playlistUrl{min-height:135px}
+}
