@@ -528,3 +528,7 @@ td,th{border-color:#484848}
 
 /* Set only the PlaylistLength part of the wordmark to light gray */
 .brand-name{color:#d3d3d3 !important}
+
+
+/* Set Pro in the wordmark to orange */
+.brand-name span{color:#ff8a00 !important}
