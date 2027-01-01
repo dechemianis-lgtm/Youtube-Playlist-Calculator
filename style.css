@@ -315,3 +315,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
 }
 .paste-url-button:hover{background:#39345f;border-color:#a79cff}
 .paste-url-button:focus-visible{outline:2px solid #c8f36a;outline-offset:2px}
+
+
+/* Homepage calculator frame: half the previous 800px width, plus 2cm on each side */
+.calculator-band .calculator{
+  max-width:calc(400px + 4cm);
+}
