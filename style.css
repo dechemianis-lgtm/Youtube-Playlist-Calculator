@@ -419,3 +419,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
 .brand{display:inline-flex;align-items:center;gap:10px}
 .brand-mark{display:block;flex:0 0 38px;width:38px;height:38px}
 .brand-name{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1}
+
+
+/* Reduce the header logo mark */
+.brand-mark{
+  width:26px;
+  height:26px;
+  flex-basis:26px;
+}
+.brand{gap:7px}
