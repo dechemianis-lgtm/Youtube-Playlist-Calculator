@@ -436,3 +436,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c8
   height:0.9cm;
   flex-basis:0.9cm;
 }
+
+
+/* Keep the brand name on one line beside the square icon */
+.brand-name{
+  display:inline;
+  white-space:nowrap;
+  line-height:1;
+}
+.brand-name i{display:none}
