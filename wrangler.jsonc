@@ -10,5 +10,10 @@
       "/api/*"
     ]
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "secrets": {
+    "required": [
+      "YOUTUBE_API_KEY"
+    ]
+  }
 }
