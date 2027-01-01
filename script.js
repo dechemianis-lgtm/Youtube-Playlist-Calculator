@@ -49,6 +49,19 @@ function addPlaylistField() {
 }
 $("addPlaylistBtn").addEventListener("click", addPlaylistField);
 
+const copySiteLinkBtn = $("copySiteLinkBtn");
+copySiteLinkBtn.addEventListener("click", async () => {
+  const shareStatus = $("shareStatus");
+  try {
+    await navigator.clipboard.writeText("https://www.playlistlengthpro.com/");
+    shareStatus.textContent = "Website link copied.";
+    copySiteLinkBtn.textContent = "Copied!";
+    window.setTimeout(() => { copySiteLinkBtn.textContent = "Copy link"; }, 1800);
+  } catch {
+    shareStatus.textContent = "Could not copy the link. Please copy the site address from your browser.";
+  }
+});
+
 function renderResult(data, playlistCount) {
   const total = Number(data.totalSeconds);
   const count = Number(data.videoCount) || 0;
